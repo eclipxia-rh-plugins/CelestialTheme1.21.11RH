@@ -1,7 +1,7 @@
 package org.example.celestial.items;
 
 import org.example.celestial.CelestialPanel;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.rusherhack.client.api.render.RenderContext;
 
 import java.util.function.Consumer;
@@ -55,7 +55,7 @@ public class StringItem extends CelestialItem {
 
 	@Override
 	protected boolean onClick(double mouseX, double mouseY, int button) {
-		if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if(button == InputConstants.MOUSE_BUTTON_LEFT) {
 			if(this.buffer == null) {
 				this.buffer = new StringBuilder(this.getter.get());
 			} else {
@@ -86,9 +86,9 @@ public class StringItem extends CelestialItem {
 			return false;
 		}
 		switch(key) {
-			case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> this.commit();
-			case GLFW.GLFW_KEY_ESCAPE -> this.buffer = null;
-			case GLFW.GLFW_KEY_BACKSPACE -> {
+			case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> this.commit();
+			case InputConstants.KEY_ESCAPE -> this.buffer = null;
+			case InputConstants.KEY_BACKSPACE -> {
 				if(!this.buffer.isEmpty()) this.buffer.setLength(this.buffer.length() - 1);
 			}
 			default -> {

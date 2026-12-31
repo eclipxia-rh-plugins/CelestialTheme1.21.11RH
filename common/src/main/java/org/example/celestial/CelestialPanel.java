@@ -2,7 +2,7 @@ package org.example.celestial;
 
 import org.example.celestial.items.CelestialItem;
 import org.example.celestial.items.ModuleItem;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.rusherhack.client.api.feature.hud.IHudElement;
 import org.rusherhack.client.api.feature.module.IModule;
 import org.rusherhack.client.api.feature.module.ModuleCategory;
@@ -132,11 +132,11 @@ public class CelestialPanel extends PanelBase<CelestialItem> {
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
 		if(this.isHeaderHovered(mouseX, mouseY)) {
-			if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+			if(button == InputConstants.MOUSE_BUTTON_LEFT) {
 				this.dragging = true;
 				this.dragX = mouseX - this.getX();
 				this.dragY = mouseY - this.getY();
-			} else if(button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+			} else if(button == InputConstants.MOUSE_BUTTON_RIGHT) {
 				this.open = !this.open;
 			}
 			return true;
@@ -156,7 +156,7 @@ public class CelestialPanel extends PanelBase<CelestialItem> {
 
 	@Override
 	public void mouseReleased(double mouseX, double mouseY, int button) {
-		if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if(button == InputConstants.MOUSE_BUTTON_LEFT) {
 			this.dragging = false;
 		}
 		for(CelestialItem item : this.items) {

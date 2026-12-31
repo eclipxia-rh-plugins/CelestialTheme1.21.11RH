@@ -3,7 +3,7 @@ package org.example.celestial.items;
 import org.example.celestial.CelestialPanel;
 import org.example.celestial.CelestialPlugin;
 import org.example.celestial.CelestialTheme;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.rusherhack.client.api.render.IRenderer2D;
 import org.rusherhack.client.api.render.RenderContext;
 import org.rusherhack.client.api.render.font.IFontRenderer;
@@ -211,7 +211,7 @@ public abstract class CelestialItem extends ElementBase implements IPanelItem {
 
 	// default: right click opens settings
 	protected boolean onClick(double mouseX, double mouseY, int button) {
-		if(button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && this.hasVisibleChildren()) {
+		if(button == InputConstants.MOUSE_BUTTON_RIGHT && this.hasVisibleChildren()) {
 			this.open = !this.open;
 		}
 		return true;
