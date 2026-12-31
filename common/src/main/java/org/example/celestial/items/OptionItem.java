@@ -1,7 +1,7 @@
 package org.example.celestial.items;
 
 import org.example.celestial.CelestialPanel;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.rusherhack.client.api.render.RenderContext;
 
 import java.util.function.Supplier;
@@ -37,11 +37,11 @@ public class OptionItem extends CelestialItem {
 
 	@Override
 	protected boolean onClick(double mouseX, double mouseY, int button) {
-		if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if(button == InputConstants.MOUSE_BUTTON_LEFT) {
 			this.next.run();
 			return true;
 		}
-		if(button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && !this.hasVisibleChildren()) {
+		if(button == InputConstants.MOUSE_BUTTON_RIGHT && !this.hasVisibleChildren()) {
 			this.previous.run();
 			return true;
 		}

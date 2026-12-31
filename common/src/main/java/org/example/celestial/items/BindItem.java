@@ -1,7 +1,7 @@
 package org.example.celestial.items;
 
 import org.example.celestial.CelestialPanel;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.rusherhack.client.api.RusherHackAPI;
 import org.rusherhack.client.api.render.RenderContext;
 import org.rusherhack.core.bind.key.IKey;
@@ -53,13 +53,13 @@ public class BindItem extends CelestialItem {
 	@Override
 	protected boolean onClick(double mouseX, double mouseY, int button) {
 		if(this.listening) {
-			if(button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+			if(button != InputConstants.MOUSE_BUTTON_LEFT) {
 				this.setter.accept(RusherHackAPI.getBindManager().createMouseKey(button));
 			}
 			this.listening = false;
 			return true;
 		}
-		if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if(button == InputConstants.MOUSE_BUTTON_LEFT) {
 			this.listening = true;
 			return true;
 		}
@@ -71,7 +71,7 @@ public class BindItem extends CelestialItem {
 		if(!this.listening) {
 			return false;
 		}
-		if(key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_BACKSPACE) {
+		if(key == InputConstants.KEY_ESCAPE || key == InputConstants.KEY_DELETE || key == InputConstants.KEY_BACKSPACE) {
 			this.setter.accept(NullKey.INSTANCE);
 		} else {
 			this.setter.accept(RusherHackAPI.getBindManager().createKeyboardKey(key));

@@ -1,7 +1,7 @@
 package org.example.celestial.items;
 
 import org.example.celestial.CelestialPanel;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.rusherhack.client.api.RusherHackAPI;
 import org.rusherhack.client.api.bind.IBindManager;
 import org.rusherhack.client.api.feature.module.ToggleableModule;
@@ -53,7 +53,7 @@ public class ModuleItem extends CelestialItem {
 
 	@Override
 	protected boolean onClick(double mouseX, double mouseY, int button) {
-		if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT && this.module instanceof IToggleable toggleable) {
+		if(button == InputConstants.MOUSE_BUTTON_LEFT && this.module instanceof IToggleable toggleable) {
 			toggleable.toggle();
 			return true;
 		}
