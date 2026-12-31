@@ -1,4 +1,4 @@
-# Celestial Theme — RusherHack (1.21.4, 1.21.11, 26.2, 26.4.1)
+# Celestial Theme — RusherHack (1.21.4, 1.21.11, 26.2, 26.3, 26.4.1)
 
 <p align="center">
   <img src="docs/screenshots/clickgui.png" alt="Celestial ClickGUI" width="800"/>
@@ -70,7 +70,7 @@ Requires JDK 25 (needed by Loom; the 1.21.x modules still target Java 21).
 
 ```sh
 ./gradlew buildAll          # every version
-./gradlew build-1.21.11     # a single version (also build-1.21.4, build-26.2, build-26.4.1)
+./gradlew build-1.21.11     # a single version (also build-1.21.4, build-26.2, build-26.3, build-26.4.1)
 ```
 
 Jars are written to `build/libs/celestial-theme-1.0.1+mc<version>.jar`.
